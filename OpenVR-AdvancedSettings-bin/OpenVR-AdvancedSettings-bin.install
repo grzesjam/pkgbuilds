@@ -1,0 +1,17 @@
+post_install() {
+  echo ">> OpenVR Advanced Settings installed to /opt/OpenVR-AdvancedSettings-bin"
+  echo ">> Start SteamVR, then run 'advancedsettings' once (as your user) to register"
+  echo ">> the overlay and enable autostart. If autostart fails, run:"
+  echo ">>     advancedsettings --force-install-manifest"
+}
+
+post_upgrade() {
+  post_install
+}
+
+pre_remove() {
+  echo ">> Before/after removing, unregister the SteamVR manifest as your user"
+  echo ">> (with SteamVR running), otherwise SteamVR keeps a stale entry:"
+  echo ">>     /opt/OpenVR-AdvancedSettings-bin/bin/AdvancedSettings --force-remove-manifest"
+  echo ">> User settings live in ~/.config/AdvancedSettings-Team/ (delete manually if wanted)."
+}

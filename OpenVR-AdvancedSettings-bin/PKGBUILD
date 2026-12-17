@@ -1,0 +1,63 @@
+# Maintainer: Your Name <you@example.com>
+pkgname=OpenVR-AdvancedSettings-bin
+_appname=AdvancedSettings
+pkgver=6.2.4
+pkgrel=1
+pkgdesc="Adds an overlay to the OpenVR/SteamVR dashboard with advanced settings and utilities (prebuilt binary)"
+arch=('x86_64' 'aarch64')
+url="https://github.com/OpenVR-Advanced-Settings/OpenVR-AdvancedSettings"
+license=('GPL-3.0-only')
+depends=('glibc' 'gcc-libs' 'vulkan-icd-loader' 'libglvnd' 'fontconfig' 'freetype2'
+         'libx11' 'libxcb' 'libxkbcommon' 'libxkbcommon-x11' 'dbus' 'zlib')
+optdepends=('steam: SteamVR runtime'
+            'libpulse: audio features')
+provides=('openvr-advancedsettings')
+conflicts=('openvr-advancedsettings' 'openvr-advancedsettings-git')
+install=${pkgname}.install
+options=('!strip' '!debug')
+source_x86_64=("${_appname}-${pkgver}-linux-x64.zip::${url}/releases/download/v${pkgver}/${_appname}-${pkgver}-linux-x64.zip")
+source_aarch64=("${_appname}-${pkgver}-linux-arm64.zip::${url}/releases/download/v${pkgver}/${_appname}-${pkgver}-linux-arm64.zip")
+sha256sums_x86_64=('3266ab99a30698b5def96c71cb288274900a50ea281c567446c550cb5565ab1c')
+sha256sums_aarch64=('28760cacecebfc7f20f618511b97b41c3e4d0839ff095c7d10f02e5a25237e05')
+
+_dirname() {
+  case "$CARCH" in
+    x86_64)  echo "${_appname}-${pkgver}-linux-x64" ;;
+    aarch64) echo "${_appname}-${pkgver}-linux-arm64" ;;
+  esac
+}
+
+prepare() {
+  # The release zip contains an inner tarball
+  tar -xzf "${srcdir}/$(_dirname).tar.gz" -C "${srcdir}"
+}
+
+package() {
+  local _src="${srcdir}/$(_dirname)"
+  local _dest="${pkgdir}/opt/${pkgname}"
+
+  install -dm755 "${_dest}"
+  cp -a "${_src}/bin" "${_src}/lib" "${_src}/plugins" "${_src}/qml" "${_dest}/"
+  chmod 755 "${_dest}/bin/${_appname}"
+
+  # Launcher
+  install -Dm755 /dev/stdin "${pkgdir}/usr/bin/advancedsettings" <<EOF
+#!/bin/sh
+exec /opt/${pkgname}/bin/${_appname} "\$@"
+EOF
+
+  # Desktop entry (desktop mode)
+  install -Dm644 /dev/stdin "${pkgdir}/usr/share/applications/${pkgname}.desktop" <<EOF
+[Desktop Entry]
+Type=Application
+Name=OpenVR Advanced Settings
+Comment=SteamVR dashboard overlay with advanced settings
+Exec=/usr/bin/advancedsettings --desktop-mode
+Icon=applications-system
+Terminal=false
+Categories=Utility;Settings;
+EOF
+
+  install -Dm644 "${_src}"/LICENSE* -t "${pkgdir}/usr/share/licenses/${pkgname}/"
+  install -Dm644 "${_src}/bin/Readme.md" "${pkgdir}/usr/share/doc/${pkgname}/README.md"
+}
