@@ -1,0 +1,22 @@
+post_install() {
+  udevadm control --reload-rules
+  udevadm trigger --action=add
+  echo ""
+  echo "======================================================================"
+  echo "To access the serial console add yourself to the uucp group:"
+  echo "  sudo usermod -aG uucp \$(whoami)"
+  echo "Firewall definitions installed (ports are NOT opened automatically):"
+  echo "  firewalld: sudo firewall-cmd --permanent --add-service=slimevr"
+  echo "  ufw:       sudo ufw allow SlimeVR"
+  echo "======================================================================"
+  echo ""
+}
+
+post_upgrade() {
+  udevadm control --reload-rules
+  udevadm trigger --action=add
+}
+
+post_remove() {
+  udevadm control --reload-rules
+}

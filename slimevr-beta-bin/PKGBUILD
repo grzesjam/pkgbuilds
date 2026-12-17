@@ -1,0 +1,44 @@
+# Based on the AUR package by Kruemmelbande (kai.scheufen@gmail.com)
+pkgname=slimevr-beta-bin
+_tag=v22.0.0-rc.6
+pkgver=${_tag#v}
+pkgver=${pkgver//-/}
+pkgrel=1
+epoch=1
+pkgdesc="SlimeVR FBT software beta version"
+arch=('x86_64' 'aarch64')
+url="https://github.com/SlimeVR/SlimeVR-Server"
+license=('MIT' 'Apache-2.0')
+depends=('alsa-lib' 'at-spi2-core' 'cairo' 'gtk3' 'java-runtime>=25' 'libcups' 'libgcc'
+         'libstdc++' 'libx11' 'libxcb' 'libxcomposite' 'libxdamage' 'libxext' 'libxfixes'
+         'libxkbcommon' 'libxrandr' 'nspr' 'nss' 'pango' 'udev')
+optdepends=('libappindicator-gtk3: tray icon')
+provides=('slimevr')
+conflicts=('slimevr' 'slimevr-bin')
+options=('!strip' '!emptydirs')
+install=${pkgname}.install
+
+source_x86_64=("SlimeVR-amd64-${pkgver}.deb::${url}/releases/download/${_tag}/SlimeVR-amd64.deb")
+source_aarch64=("SlimeVR-aarch64-${pkgver}.deb::${url}/releases/download/${_tag}/SlimeVR-aarch64.deb")
+sha256sums_x86_64=('4aee49ff1620bc4f20a3fee8e64c302f80b337218101387c7e8296dae425465f')
+sha256sums_aarch64=('27b49986bb1fe5641918004378f5718bc16357518ecd70c718b5bf148d6e12f8')
+
+package() {
+  bsdtar -xf data.tar.xz -C "${pkgdir}"
+
+  install -Dm644 "${pkgdir}/opt/SlimeVR/69-slimevr-devices.rules" \
+    "${pkgdir}/usr/lib/udev/rules.d/69-slimevr-devices.rules"
+  rm "${pkgdir}/opt/SlimeVR/69-slimevr-devices.rules"
+
+  install -Dm644 "${pkgdir}/opt/SlimeVR/firewall/slimevr.xml" \
+    "${pkgdir}/usr/lib/firewalld/services/slimevr.xml"
+  install -Dm644 "${pkgdir}/opt/SlimeVR/firewall/slimevr-ufw" \
+    "${pkgdir}/etc/ufw/applications.d/slimevr"
+
+  install -dm755 "${pkgdir}/usr/bin"
+  ln -s /opt/SlimeVR/slimevr "${pkgdir}/usr/bin/slimevr"
+
+  install -dm755 "${pkgdir}/usr/share/licenses/${pkgname}"
+  ln -s /opt/SlimeVR/LICENSE.electron.txt "${pkgdir}/usr/share/licenses/${pkgname}/"
+  ln -s /opt/SlimeVR/LICENSES.chromium.html "${pkgdir}/usr/share/licenses/${pkgname}/"
+}
