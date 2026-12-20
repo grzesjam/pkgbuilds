@@ -1,0 +1,54 @@
+# Maintainer: grzesjam
+pkgname=SeamenPerformanceOverlay-LinuxFork-bin
+_appname=SeamenPerformanceOverlay
+_tag=v2026.8.3b-L2
+pkgver=${_tag#v}
+pkgver=${pkgver//-/.}
+pkgrel=1
+pkgdesc="SteamVR overlay showing real-time performance statistics (Linux fork, prebuilt binary)"
+arch=('x86_64')
+url="https://github.com/grzesjam/SeamenPerformanceOverlay"
+license=('GPL-3.0-only')
+depends=('glibc' 'gcc-libs' 'qt6-base' 'qt6-charts' 'qt6-multimedia')
+optdepends=('steam: SteamVR runtime'
+            'nvidia-utils: GPU VRAM/temperature readings (NVML)')
+provides=('seamenperformanceoverlay')
+conflicts=('seamenperformanceoverlay')
+install=${pkgname}.install
+options=('!strip' '!debug')
+source=("${_appname}-${_tag}-linux-x86_64.tar.gz::${url}/releases/download/${_tag}/${_appname}-${_tag}-linux-x86_64.tar.gz")
+sha256sums=('8efb0ca301e5b2cab6395543e353f31cc564451f5f069014e3d5feb1b2d40d24')
+
+package() {
+  local _src="${srcdir}/${_appname}"
+  local _dest="${pkgdir}/opt/${_appname}"
+
+  # The app looks up its sounds, icon and SteamVR manifest next to the binary,
+  # and loads the bundled libopenvr_api.so via RUNPATH=$ORIGIN, so keep the layout.
+  install -Dm755 "${_src}/${_appname}" -t "${_dest}/"
+  install -Dm755 "${_src}/libopenvr_api.so" -t "${_dest}/"
+  install -Dm644 "${_src}"/*.wav "${_src}/icon.png" "${_src}/manifest.vrmanifest" -t "${_dest}/"
+
+  # The log file is written next to the binary, which is read-only under /opt.
+  ln -s /tmp/${_appname}.log "${_dest}/${_appname}.log"
+
+  # Launcher
+  install -Dm755 /dev/stdin "${pkgdir}/usr/bin/seamenperformanceoverlay" <<EOF
+#!/bin/sh
+exec /opt/${_appname}/${_appname} "\$@"
+EOF
+
+  install -Dm644 "${_src}/icon.png" "${pkgdir}/usr/share/pixmaps/seamenperformanceoverlay.png"
+  install -Dm644 /dev/stdin "${pkgdir}/usr/share/applications/seamenperformanceoverlay.desktop" <<EOF
+[Desktop Entry]
+Type=Application
+Name=Seamen Performance Overlay
+Comment=SteamVR performance overlay
+Exec=/usr/bin/seamenperformanceoverlay
+Icon=seamenperformanceoverlay
+Terminal=false
+Categories=Utility;Monitor;
+EOF
+
+  install -Dm644 "${_src}/LICENSE" "${_src}/LICENSES.txt" -t "${pkgdir}/usr/share/licenses/${pkgname}/"
+}

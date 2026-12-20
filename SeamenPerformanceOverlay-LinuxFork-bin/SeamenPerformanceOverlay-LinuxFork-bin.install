@@ -1,0 +1,18 @@
+post_install() {
+  echo ">> Seamen Performance Overlay installed to /opt/SeamenPerformanceOverlay"
+  echo ">> Start SteamVR, then run 'seamenperformanceoverlay' once (as your user)."
+  echo ">> It registers itself in SteamVR and enables autostart."
+  echo ">> Log: /tmp/SeamenPerformanceOverlay.log"
+  echo ">> GPU VRAM/temperature need the NVIDIA proprietary driver (NVML)."
+  echo ">> Don't keep the Steam version installed at the same time (same app key)."
+}
+
+post_upgrade() {
+  post_install
+}
+
+pre_remove() {
+  echo ">> After removal, disable/remove the overlay in SteamVR settings"
+  echo ">> (Startup Overlay Apps), otherwise SteamVR keeps a stale entry."
+  echo ">> Settings live in ~/.config/Seamen/PerformanceOverlay.conf (delete manually if wanted)."
+}

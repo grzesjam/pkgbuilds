@@ -5,6 +5,7 @@ Personal Arch Linux packages.
 | Package | Description |
 | --- | --- |
 | [OpenVR-AdvancedSettings-bin](OpenVR-AdvancedSettings-bin) | OpenVR Advanced Settings (prebuilt release) |
+| [SeamenPerformanceOverlay-LinuxFork-bin](SeamenPerformanceOverlay-LinuxFork-bin) | Seamen Performance Overlay, Linux fork (latest release incl. prereleases) |
 | [slimevr-beta-bin](slimevr-beta-bin) | SlimeVR Server (beta / release candidates) |
 
 ## Use with paru
