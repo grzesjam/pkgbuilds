@@ -1,0 +1,48 @@
+# Maintainer: grzesjam
+pkgname=frame-finger-tuning-bin
+_appname=FrameFingerTuning
+_tag=1.1.0-L5
+pkgver=${_tag//-/.}
+pkgrel=1
+pkgdesc="Continuous finger curl for Steam Frame controllers, PC installer and SteamVR link (Linux fork, prebuilt binary)"
+arch=('x86_64')
+url="https://github.com/grzesjam/frame-finger-tuning"
+license=('MIT')
+depends=('glibc' 'gcc-libs' 'openssh' 'curl' 'fontconfig' 'libglvnd'
+         'libx11' 'libxcb' 'libxcursor' 'libxi' 'libxrender'
+         'libxkbcommon' 'libxkbcommon-x11' 'wayland')
+optdepends=('steam: SteamVR runtime'
+            'libsecret: "Save login" via secret-tool'
+            'zenity: confirm new SSH host keys in the GUI'
+            'kdialog: confirm new SSH host keys in the GUI')
+provides=('frame-finger-tuning')
+conflicts=('frame-finger-tuning')
+install=${pkgname}.install
+options=('!strip' '!debug')
+source=("${_appname}-${_tag}-linux-x86_64.tar.gz::${url}/releases/download/${_tag}/${_appname}-linux-x86_64.tar.gz"
+        "app-icon-${_tag}.png::https://raw.githubusercontent.com/grzesjam/frame-finger-tuning/${_tag}/assets/app-icon.png")
+sha256sums=('df8c3fc5bf5763ec6c572407c1f4dfc409dc7b45226c13f5a86dac523b69d819'
+            '82878fad36131a8c607323ae3a22585c6a91941ebbf7bf02c8e4a97d80f62bdb')
+
+package() {
+  local _src="${srcdir}/${_appname}-linux-x86_64"
+
+  # The installer embeds the headset package, PC driver and receiver, and copies
+  # them to ~/.config/FrameCurlLink itself, so only the binary is needed.
+  install -Dm755 "${_src}/${_appname}" "${pkgdir}/usr/bin/frame-finger-tuning"
+
+  install -Dm644 "${srcdir}/app-icon-${_tag}.png" "${pkgdir}/usr/share/pixmaps/frame-finger-tuning.png"
+  install -Dm644 /dev/stdin "${pkgdir}/usr/share/applications/frame-finger-tuning.desktop" <<EOF
+[Desktop Entry]
+Type=Application
+Name=Frame Finger Tuning
+Comment=Finger curl calibration and PC sync for Steam Frame controllers
+Exec=/usr/bin/frame-finger-tuning
+Icon=frame-finger-tuning
+Terminal=false
+Categories=Utility;Settings;
+EOF
+
+  install -Dm644 "${_src}/LINUX.md" "${_src}/NOTICE.md" -t "${pkgdir}/usr/share/doc/${pkgname}/"
+  install -Dm644 "${_src}/LICENSE" -t "${pkgdir}/usr/share/licenses/${pkgname}/"
+}

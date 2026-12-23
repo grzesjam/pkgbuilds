@@ -6,6 +6,7 @@ Personal Arch Linux packages.
 | --- | --- |
 | [OpenVR-AdvancedSettings-bin](OpenVR-AdvancedSettings-bin) | OpenVR Advanced Settings (prebuilt release) |
 | [SeamenPerformanceOverlay-LinuxFork-bin](SeamenPerformanceOverlay-LinuxFork-bin) | Seamen Performance Overlay, Linux fork (latest release incl. prereleases) |
+| [frame-finger-tuning-bin](frame-finger-tuning-bin) | Frame Finger Tuning, Linux fork (latest release incl. prereleases) |
 | [slimevr-beta-bin](slimevr-beta-bin) | SlimeVR Server (beta / release candidates) |
 
 ## Use with paru
@@ -22,7 +23,7 @@ Then:
 ```sh
 paru -Sy                 # sync this repo
 paru -Pl                 # list packages
-paru -S mypkgs/<package> # install
+paru -S grzesjam/<package> # install
 paru -Syu                # updates include these packages
 ```
 

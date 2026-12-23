@@ -1,0 +1,17 @@
+post_install() {
+  echo ">> Run 'frame-finger-tuning' (GUI) or 'frame-finger-tuning --cli' as your user."
+  echo ">> It installs the headset driver over SSH and the PC driver/receiver into"
+  echo ">> ~/.config/FrameCurlLink. Close PC SteamVR before installing the PC part."
+  echo ">> Guide: /usr/share/doc/frame-finger-tuning-bin/LINUX.md"
+}
+
+post_upgrade() {
+  echo ">> The PC driver in ~/.config/FrameCurlLink is not updated by pacman."
+  echo ">> Run 'frame-finger-tuning' and choose Upgrade to update headset and PC."
+}
+
+pre_remove() {
+  echo ">> Removing the package does not remove the SteamVR driver or headset files."
+  echo ">> Uninstall first from the app ('frame-finger-tuning --cli', options 7 and 10)"
+  echo ">> or follow the removal steps in LINUX.md."
+}
