@@ -1,7 +1,7 @@
 # Maintainer: grzesjam
 pkgname=frame-finger-tuning-bin
 _appname=FrameFingerTuning
-_tag=1.1.0-L5
+_tag=1.1.1-L1
 pkgver=${_tag//-/.}
 pkgrel=1
 pkgdesc="Continuous finger curl for Steam Frame controllers, PC installer and SteamVR link (Linux fork, prebuilt binary)"
@@ -21,7 +21,7 @@ install=${pkgname}.install
 options=('!strip' '!debug')
 source=("${_appname}-${_tag}-linux-x86_64.tar.gz::${url}/releases/download/${_tag}/${_appname}-linux-x86_64.tar.gz"
         "app-icon-${_tag}.png::https://raw.githubusercontent.com/grzesjam/frame-finger-tuning/${_tag}/assets/app-icon.png")
-sha256sums=('df8c3fc5bf5763ec6c572407c1f4dfc409dc7b45226c13f5a86dac523b69d819'
+sha256sums=('dec29da8ef0c5c4ec4d4fc23fb57d7d016e28da322096333c5c2234114e90c9a'
             '82878fad36131a8c607323ae3a22585c6a91941ebbf7bf02c8e4a97d80f62bdb')
 
 package() {
