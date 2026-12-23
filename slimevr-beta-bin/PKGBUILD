@@ -1,6 +1,6 @@
 # Based on the AUR package by Kruemmelbande (kai.scheufen@gmail.com)
 pkgname=slimevr-beta-bin
-_tag=v22.0.0-rc.6
+_tag=v22.0.0-rc.7
 pkgver=${_tag#v}
 pkgver=${pkgver//-/}
 pkgrel=1
@@ -20,8 +20,8 @@ install=${pkgname}.install
 
 source_x86_64=("SlimeVR-amd64-${pkgver}.deb::${url}/releases/download/${_tag}/SlimeVR-amd64.deb")
 source_aarch64=("SlimeVR-aarch64-${pkgver}.deb::${url}/releases/download/${_tag}/SlimeVR-aarch64.deb")
-sha256sums_x86_64=('4aee49ff1620bc4f20a3fee8e64c302f80b337218101387c7e8296dae425465f')
-sha256sums_aarch64=('27b49986bb1fe5641918004378f5718bc16357518ecd70c718b5bf148d6e12f8')
+sha256sums_x86_64=('7fed03f58edbbb695e0c7b19c36595234e5e82788d1fc092eaf73361733f0e8f')
+sha256sums_aarch64=('68a46422c89c398141f63160ac1f898d4cd7efd4f101b1a4c289192e2dbc43ff')
 
 package() {
   bsdtar -xf data.tar.xz -C "${pkgdir}"
