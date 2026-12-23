@@ -1,6 +1,6 @@
 pkgbase = slimevr-beta-bin
 	pkgdesc = SlimeVR FBT software beta version
-	pkgver = 22.0.0rc.6
+	pkgver = 22.0.0rc.7
 	pkgrel = 1
 	epoch = 1
 	url = https://github.com/SlimeVR/SlimeVR-Server
@@ -35,9 +35,9 @@ pkgbase = slimevr-beta-bin
 	conflicts = slimevr-bin
 	options = !strip
 	options = !emptydirs
-	source_x86_64 = SlimeVR-amd64-22.0.0rc.6.deb::https://github.com/SlimeVR/SlimeVR-Server/releases/download/v22.0.0-rc.6/SlimeVR-amd64.deb
-	sha256sums_x86_64 = 4aee49ff1620bc4f20a3fee8e64c302f80b337218101387c7e8296dae425465f
-	source_aarch64 = SlimeVR-aarch64-22.0.0rc.6.deb::https://github.com/SlimeVR/SlimeVR-Server/releases/download/v22.0.0-rc.6/SlimeVR-aarch64.deb
-	sha256sums_aarch64 = 27b49986bb1fe5641918004378f5718bc16357518ecd70c718b5bf148d6e12f8
+	source_x86_64 = SlimeVR-amd64-22.0.0rc.7.deb::https://github.com/SlimeVR/SlimeVR-Server/releases/download/v22.0.0-rc.7/SlimeVR-amd64.deb
+	sha256sums_x86_64 = 7fed03f58edbbb695e0c7b19c36595234e5e82788d1fc092eaf73361733f0e8f
+	source_aarch64 = SlimeVR-aarch64-22.0.0rc.7.deb::https://github.com/SlimeVR/SlimeVR-Server/releases/download/v22.0.0-rc.7/SlimeVR-aarch64.deb
+	sha256sums_aarch64 = 68a46422c89c398141f63160ac1f898d4cd7efd4f101b1a4c289192e2dbc43ff
 
 pkgname = slimevr-beta-bin
