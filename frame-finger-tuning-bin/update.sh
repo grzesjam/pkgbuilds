@@ -16,4 +16,7 @@ fi
 sed -i -e "s/^_tag=.*/_tag=${tag}/" -e "s/^pkgrel=.*/pkgrel=1/" PKGBUILD
 updpkgsums
 makepkg --printsrcinfo > .SRCINFO
+if [ -n "$current" ]; then
+  rm -f "app-icon-${current}.png" "FrameFingerTuning-${current}-linux-x86_64.tar.gz"
+fi
 echo "Updated $current -> $tag"

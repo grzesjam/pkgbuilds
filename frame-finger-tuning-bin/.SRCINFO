@@ -1,6 +1,6 @@
 pkgbase = frame-finger-tuning-bin
 	pkgdesc = Continuous finger curl for Steam Frame controllers, PC installer and SteamVR link (Linux fork, prebuilt binary)
-	pkgver = 1.1.1.L1
+	pkgver = 1.1.2.L1
 	pkgrel = 1
 	url = https://github.com/grzesjam/frame-finger-tuning
 	install = frame-finger-tuning-bin.install
@@ -28,9 +28,9 @@ pkgbase = frame-finger-tuning-bin
 	conflicts = frame-finger-tuning
 	options = !strip
 	options = !debug
-	source = FrameFingerTuning-1.1.1-L1-linux-x86_64.tar.gz::https://github.com/grzesjam/frame-finger-tuning/releases/download/1.1.1-L1/FrameFingerTuning-linux-x86_64.tar.gz
-	source = app-icon-1.1.1-L1.png::https://raw.githubusercontent.com/grzesjam/frame-finger-tuning/1.1.1-L1/assets/app-icon.png
-	sha256sums = dec29da8ef0c5c4ec4d4fc23fb57d7d016e28da322096333c5c2234114e90c9a
+	source = FrameFingerTuning-1.1.2-L1-linux-x86_64.tar.gz::https://github.com/grzesjam/frame-finger-tuning/releases/download/1.1.2-L1/FrameFingerTuning-linux-x86_64.tar.gz
+	source = app-icon-1.1.2-L1.png::https://raw.githubusercontent.com/grzesjam/frame-finger-tuning/1.1.2-L1/assets/app-icon.png
+	sha256sums = ff7d1aebeeb563a50bd6b3a56a87f1b530ef7616708e1566e68b47480ebe4d53
 	sha256sums = 82878fad36131a8c607323ae3a22585c6a91941ebbf7bf02c8e4a97d80f62bdb
 
 pkgname = frame-finger-tuning-bin
